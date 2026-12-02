@@ -1,6 +1,23 @@
 {
   "articles": [
     {
+      "slug": "divida-tecnica-problema-de-gestao",
+      "locales": {
+        "pt": {
+          "title": "Dívida técnica: o boleto já chegou à gestão?",
+          "description": "Dívida técnica se torna uma discussão de gestão quando afeta tempo, risco, custo e capacidade de evolução do produto."
+        },
+        "en": {
+          "title": "Technical debt: has management received the bill yet?",
+          "description": "Technical debt becomes a management issue when it affects time, risk, cost and the product’s ability to evolve."
+        },
+        "es": {
+          "title": "Deuda técnica: ¿la factura ya llegó a la gestión?",
+          "description": "La deuda técnica se convierte en un asunto de gestión cuando afecta al tiempo, el riesgo, el coste y la evolución del producto."
+        }
+      }
+    },
+    {
       "slug": "autonomia-contexto-e-limites",
       "locales": {
         "pt": {
