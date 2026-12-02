@@ -26,6 +26,7 @@ Documentação extra em `docs/`:
 - [`docs/I18N.md`](docs/I18N.md) — idiomas e chaves de UI  
 - [`docs/COURSES.md`](docs/COURSES.md) — formato de `courses.txt` e traduções  
 - [`docs/CONTACT-RESEND.md`](docs/CONTACT-RESEND.md) — contacto (quando ativo)  
+- [`docs/ANALYTICS.md`](docs/ANALYTICS.md) — eventos de navegação e configuração do endpoint Articles
 - [`DEPLOY.md`](DEPLOY.md) — segredos, PAT e GitHub Pages  
 
 ---

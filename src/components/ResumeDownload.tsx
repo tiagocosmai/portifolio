@@ -21,6 +21,7 @@ import {
 } from "../resume/buildResumeHtml";
 import { curriculoHref } from "../resume/curriculoRoutes";
 import { generateResumePdf } from "../resume/generateResumePdf";
+import { trackPortfolioEvent } from "../analytics/client";
 
 const LOCALES: { value: Locale; label: string }[] = [
   { value: "pt", label: "PT" },
@@ -95,6 +96,7 @@ export default function ResumeDownload() {
       });
       const name = `Tiago_Cosmai_CV_${pdfLang}_${pdfMode}.pdf`;
       await generateResumePdf(html, name);
+      trackPortfolioEvent({ type: "resume_pdf_download", path: window.location.pathname }, siteLocale);
     } catch {
       setErr(t("resume_pdf_error"));
     } finally {
