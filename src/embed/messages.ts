@@ -34,13 +34,14 @@ export function isArticlesFrameOrigin(origin: string): boolean {
   }
 }
 
-export function preferencesMessage(locale: Locale, theme: ThemeMode, origin?: string) {
+export function preferencesMessage(locale: Locale, theme: ThemeMode, origin?: string, analyticsSessionId?: string) {
   return {
     channel: EMBED_CHANNEL,
     topic: "preferences" as const,
     locale,
     theme,
     ...(origin ? { origin } : {}),
+    ...(analyticsSessionId ? { analyticsSessionId } : {}),
   };
 }
 

@@ -38,6 +38,8 @@ import {
   scrollTopMessage,
 } from "./embed/messages";
 import { useElementInView } from "./lib/useElementInView";
+import { AnalyticsTracker } from "./analytics/AnalyticsTracker";
+import { getAnalyticsSessionId } from "./analytics/client";
 
 function App() {
   const [mode, setMode] = useState<ThemeMode>("dark");
@@ -83,8 +85,8 @@ function PortfolioShell({
   const pendingSection = useRef<string | null>(null);
   const viewRef = useRef(view);
   viewRef.current = view;
-  const prefsRef = useRef({ locale, theme: mode });
-  prefsRef.current = { locale, theme: mode };
+  const prefsRef = useRef({ locale, theme: mode, analyticsSessionId: getAnalyticsSessionId() });
+  prefsRef.current = { locale, theme: mode, analyticsSessionId: getAnalyticsSessionId() };
   const localeRef = useRef(locale);
   localeRef.current = locale;
 
@@ -121,7 +123,7 @@ function PortfolioShell({
     try {
       postToFrame(
         frame,
-        preferencesMessage(current.locale, current.theme, window.location.origin),
+        preferencesMessage(current.locale, current.theme, window.location.origin, current.analyticsSessionId),
       );
     } catch {
       /* The iframe is still on about:blank. */
@@ -235,6 +237,7 @@ function PortfolioShell({
         isDark ? "bg-[#030806] text-white" : "bg-[#f0fdf7] text-[#0d1116]"
       } ${view === "portfolio" && socialBarVisible ? "pb-16" : ""}`}
     >
+      <AnalyticsTracker enabled={view === "portfolio"} locale={locale} />
       <Navigation
         mode={mode}
         modeChange={onModeChange}

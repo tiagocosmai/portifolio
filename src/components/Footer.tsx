@@ -1,6 +1,7 @@
 import { useThemeMode } from "../context/ThemeContext";
 import ResumeDownload from "./ResumeDownload";
 import { SocialLinksRow } from "./SocialLinksRow";
+import { LocationShareControl } from "../analytics/LocationShareControl";
 
 export function FixedSocialBar({ visible }: { visible: boolean }) {
   const mode = useThemeMode();
@@ -32,6 +33,7 @@ export default function Footer() {
     >
       <div className="px-[5%] md:px-[10%]">
         <ResumeDownload />
+        <LocationShareControl />
       </div>
     </footer>
   );
